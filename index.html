@@ -870,7 +870,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
       <div class="mgc" data-m="gemini-1.5-pro" onclick="pickM(this)">
         <div class="mgn">Gemini 1.5 Pro</div><div class="mgs">أعمق تحليلاً</div>
         <span class="mgb bp">الأقوى</span></div>
-      <div class="mgc" data-m="gemini-2.0-flash" onclick="pickM(this)">
+      <div class="mgc" data-m="gemini-2.0-flash-exp" onclick="pickM(this)">
         <div class="mgn">Gemini 2.0 Flash</div><div class="mgs">أحدث إصدار</div>
         <span class="mgb bn2">2.0 جديد</span></div>
       <div class="mgc" data-m="gemini-2.0-flash-lite" onclick="pickM(this)">
@@ -879,8 +879,8 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
       <div class="mgc" data-m="gemini-1.5-flash-8b" onclick="pickM(this)">
         <div class="mgn">Flash 8B</div><div class="mgs">أسرع نموذج</div>
         <span class="mgb bf">خفيف</span></div>
-      <div class="mgc" data-m="gemini-1.0-pro" onclick="pickM(this)">
-        <div class="mgn">Gemini 1.0 Pro</div><div class="mgs">كلاسيكي مستقر</div>
+      <div class="mgc" data-m="gemini-1.5-flash-002" onclick="pickM(this)">
+        <div class="mgn">Flash 1.5-002</div><div class="mgs">إصدار مستقر</div>
         <span class="mgb be">مستقر</span></div>
     </div>
     <button class="mb" onclick="closeModM()">✅ تأكيد الاختيار</button>
@@ -932,6 +932,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
       <button class="hb hb-sm" onclick="toggleSearch()" title="بحث">🔍</button>
       <button class="hb hb-sm" onclick="exportTxt()" title="تصدير">💾</button>
       <button class="hb" onclick="clearAll()" title="محادثة جديدة">➕</button>
+      <button class="hb" onclick="switchKey()" title="تبديل المفتاح">🔑</button>
       <button class="hb" onclick="toggleRP()" title="إعدادات">⚙️</button>
     </div>
   </div>
@@ -980,7 +981,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
       <div class="sg">
         <div class="sc"><div class="scn">9</div><div class="scl">كليات</div></div>
         <div class="sc"><div class="scn">10+</div><div class="scl">ماجستير</div></div>
-        <div class="sc"><div class="scn">2016</div><div class="scl">التأسيس</div></div>
+        <div class="sc"><div class="scn">2013</div><div class="scl">التأسيس</div></div>
         <div class="sc"><div class="scn">صنعاء</div><div class="scl">الموقع</div></div>
       </div>
     </div>
@@ -1597,7 +1598,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
 <!-- ════════════ JS ════════════ -->
 <script>
 /* ══ STATE ══ */
-let KEY='',MODE='general',MODEL='gemini-1.5-flash';
+let KEY='AIzaSyA9nnxwSYtPMUhvwe-hAIV8Bl1yuerR0Ak',MODE='general',MODEL='gemini-1.5-flash';
 let hist=[],isLoad=false;
 let imgs=[],files=[],clipImg=null,audBlob=null;
 let recog=null,isRec=false,voiceLang='ar-SA';
@@ -1623,7 +1624,7 @@ const fpData={
 
 /* MODES */
 const MODES={
-  general:{i:'🤖',t:'مساعد جامعة 21 سبتمبر الذكي',d:'اسألني أي شيء',s:`أنت المساعد الذكي الرسمي لجامعة 21 سبتمبر للعلوم الطبية والتطبيقية في صنعاء اليمن. تأسست 2016. الكليات التسع: طب، طب أسنان، طب مخبري، تمريض عالي، صيدلة سريرية، إدارة طبية، هندسة وحاسوب، علوم طبية تطبيقية، عمادة البيئة. الموقع: https://21umas.edu.ye - أجب بالعربية بأسلوب مهني ودود. استخدم HTML: strong, ul, li, h3, h4, table, a.`},
+  general:{i:'🤖',t:'مساعد جامعة 21 سبتمبر الذكي',d:'اسألني أي شيء',s:`أنت المساعد الذكي الرسمي لجامعة 21 سبتمبر للعلوم الطبية والتطبيقية في صنعاء اليمن. تأسست 2013. الكليات التسع: طب، طب أسنان، طب مخبري، تمريض عالي، صيدلة سريرية، إدارة طبية، هندسة وحاسوب، علوم طبية تطبيقية، عمادة البيئة. الموقع: https://21umas.edu.ye - أجب بالعربية بأسلوب مهني ودود. استخدم HTML: strong, ul, li, h3, h4, table, a.`},
   admission:{i:'🎓',t:'مستشار القبول والتسجيل',d:'تسجيل وقبول ومنح',s:`أنت مستشار القبول في جامعة 21 سبتمبر. تسجيل: https://21umas.edu.ye/admissions/ | منح: https://21umas.edu.ye/scholarships/ | بوابة: https://21umas.edu.ye/s/2 - أجب بالعربية بأسلوب مشجع. استخدم HTML.`},
   medical:{i:'🏥',t:'المساعد الطبي التعليمي',d:'معلومات طبية تعليمية',s:`أنت مساعد طبي تعليمي أكاديمي. معلومات للطلاب فقط. لا تشخيصات ولا وصفات. أجب بالعربية بأسلوب علمي دقيق. استخدم HTML وجداول.`},
   research:{i:'🔬',t:'مساعد البحث العلمي',d:'نشر وأبحاث',s:`أنت مساعد البحث العلمي في جامعة 21 سبتمبر. المجلة: https://21umas.edu.ye/higher_academy/masj/ - أجب بأسلوب أكاديمي. استخدم HTML.`},
@@ -1639,10 +1640,16 @@ window.onload=()=>{
   buildTbl();
   initCanvas();
   const k=localStorage.getItem('21umas_v4');
-  if(k){KEY=k;document.getElementById('apiModal').style.display='none';toast('✅ أهلاً بعودتك!','ok')}
+  if(k) KEY=k;
+  // Always hide modal - key is pre-filled
+  document.getElementById('apiModal').style.display='none';
+  toast('✅ المنصة جاهزة — اكتب سؤالك! 🚀','ok');
   // Mobile touch handlers for messages
   document.getElementById('msgs').addEventListener('touchstart',handleMsgTouch,{passive:true});
 };
+
+const BACKUP_KEY='AIzaSyDC7ZWSlRyJCXEg4NmlcD1PGVjrJK0mU3Q';
+let keyIndex=0;
 
 function initApp(){
   const k=document.getElementById('apiKeyInput').value.trim();
@@ -1650,6 +1657,12 @@ function initApp(){
   KEY=k;localStorage.setItem('21umas_v4',k);
   document.getElementById('apiModal').style.display='none';
   toast('✅ مرحباً في المنصة الذكية v4!','ok');
+}
+
+function switchKey(){
+  keyIndex=keyIndex===0?1:0;
+  KEY=keyIndex===0?'AIzaSyA9nnxwSYtPMUhvwe-hAIV8Bl1yuerR0Ak':BACKUP_KEY;
+  toast('🔑 تم التبديل للمفتاح '+(keyIndex+1),'info');
 }
 
 /* ══ MODEL ══ */
@@ -2058,20 +2071,43 @@ async function send(){
   if(!document.getElementById('tHtml').checked)sys+='\nأجب بنص عادي بدون HTML.';
 
   try{
+    // Build request body - system_instruction only for 1.5+ models
+    const reqBody={
+      contents:msgArr,
+      generationConfig:{
+        temperature:parseFloat(document.getElementById('tempR').value)||0.7,
+        maxOutputTokens:parseInt(document.getElementById('maxTok').value)||3000,
+        topP:0.95,topK:40
+      }
+    };
+    // gemini-1.0-pro does NOT support system_instruction
+    if(!MODEL.includes('1.0')){
+      reqBody.system_instruction={parts:[{text:sys}]};
+    } else {
+      // Prepend sys as first user message for 1.0-pro
+      if(reqBody.contents[0]?.role==='user'){
+        reqBody.contents=[{role:'user',parts:[{text:sys+'\n\n'+( reqBody.contents[0].parts[0]?.text||'')}]},...reqBody.contents.slice(1)];
+      }
+    }
+    console.log('🚀 Sending to Gemini:', MODEL, reqBody);
     const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`,{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        system_instruction:{parts:[{text:sys}]},
-        contents:msgArr,
-        generationConfig:{temperature:parseFloat(document.getElementById('tempR').value),
-          maxOutputTokens:parseInt(document.getElementById('maxTok').value)||3000,topP:.95,topK:40},
-        safetySettings:[{category:'HARM_CATEGORY_HARASSMENT',threshold:'BLOCK_ONLY_HIGH'},{category:'HARM_CATEGORY_HATE_SPEECH',threshold:'BLOCK_ONLY_HIGH'}]
-      })
+      body:JSON.stringify(reqBody)
     });
+    const rawText=await res.text();
+    console.log('📥 Raw response:', rawText);
     rmTyping(tyId);
-    if(!res.ok){const err=await res.json();throw new Error(err.error?.message||'HTTP '+res.status)}
-    const data=await res.json();
-    const reply=data.candidates?.[0]?.content?.parts?.[0]?.text||'عذراً، لم أستطع المعالجة.';
+    if(!res.ok){
+      let errMsg='HTTP '+res.status;
+      try{const errJ=JSON.parse(rawText);errMsg=errJ.error?.message||errMsg}catch(e2){}
+      throw new Error(errMsg);
+    }
+    const data=JSON.parse(rawText);
+    if(!data.candidates||data.candidates.length===0){
+      const blockReason=data.promptFeedback?.blockReason||'محجوب';
+      throw new Error('لم تأتِ ردود من النموذج - السبب: '+blockReason);
+    }
+    const reply=data.candidates[0]?.content?.parts?.[0]?.text||'عذراً، لم أستطع المعالجة.';
     if(useCtx)hist.push({role:'model',parts:[{text:reply}]});
     const fmted=document.getElementById('tHtml').checked?fmt(reply):esc(reply);
     addMsg('ai',fmted);
@@ -2080,11 +2116,17 @@ async function send(){
     navigator.vibrate&&navigator.vibrate([50,50]);
   }catch(e){
     rmTyping(tyId);
-    let m='⚠️ خطأ: '+e.message;
-    if(e.message.includes('API_KEY')||e.message.includes('API key'))m='❌ مفتاح API غير صحيح';
-    else if(e.message.includes('quota'))m='⏳ تجاوزت الحد اليومي';
-    else if(e.message.includes('not found'))m='❌ النموذج غير متاح، جرب آخر';
-    addMsg('ai',`<span style="color:#ef4444">${m}</span>`);toast(m,'err');
+    console.error('❌ Send error:', e);
+    let m='⚠️ '+e.message;
+    if(e.message.includes('API_KEY')||e.message.includes('API key')||e.message.includes('invalid'))m='❌ مفتاح API غير صحيح - تحقق من المفتاح';
+    else if(e.message.includes('quota')||e.message.includes('429')){
+      switchKey();m='⏳ الحد اليومي - تم التبديل للمفتاح الآخر تلقائياً، أعد المحاولة';
+    }
+    else if(e.message.includes('not found')||e.message.includes('404'))m='❌ النموذج غير متاح - اختر نموذجاً آخر';
+    else if(e.message.includes('503')||e.message.includes('overloaded'))m='⏳ الخادم مشغول - حاول مجدداً';
+    else if(e.message.includes('Failed to fetch')||e.message.includes('NetworkError'))m='❌ خطأ في الاتصال - تحقق من الإنترنت';
+    addMsg('ai',`<div style="color:#ef4444;direction:rtl"><b>⚠️ خطأ:</b> ${m}<br><small style="color:#666;direction:ltr;display:block;margin-top:4px">${e.message}</small></div>`);
+    toast(m.substring(0,60),'err');
   }
   isLoad=false;document.getElementById('sendBtn').disabled=false;
 }
