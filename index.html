@@ -136,7 +136,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:400;
 ═══════════════════════════════════════ */
 .sb{background:rgba(3,12,26,.8);border-left:1px solid rgba(30,120,255,.12);
   display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
-  transition:transform .32s cubic-bezier(.4,0,.2,1)}
+  min-height:0;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .ss{padding:.8rem .85rem}
 .ss+.ss{border-top:1px solid rgba(255,255,255,.05)}
 .sl{font-size:.56rem;font-weight:700;letter-spacing:.14em;color:var(--m);
@@ -192,7 +192,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 /* ═══════════════════════════════════════
    CHAT COLUMN
 ═══════════════════════════════════════ */
-.chat-col{display:flex;flex-direction:column;background:rgba(2,9,20,.1);min-width:0;position:relative}
+.chat-col{display:flex;flex-direction:column;background:rgba(2,9,20,.1);min-width:0;min-height:0;overflow:hidden;position:relative}
 
 /* Banner */
 .banner{display:flex;align-items:center;gap:.65rem;padding:.55rem 1.1rem;
@@ -226,9 +226,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 .pinclr{background:none;border:none;color:var(--m);cursor:pointer;font-size:.9rem;padding:4px}
 
 /* Messages */
-.msgs{flex:1;overflow-y:auto;overflow-x:hidden;
+.msgs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
   padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.85rem;
-  -webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+  -webkit-overflow-scrolling:touch;scroll-behavior:smooth;
+  overscroll-behavior-y:contain}
 
 /* Welcome */
 .welcome{display:flex;flex-direction:column;align-items:center;
@@ -330,7 +331,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 ═══════════════════════════════════════ */
 .inp-panel{background:rgba(3,12,26,.88);border-top:1px solid rgba(30,120,255,.14);
   backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);flex-shrink:0;
-  transition:transform .3s cubic-bezier(.4,0,.2,1)}
+  transition:transform .3s cubic-bezier(.4,0,.2,1);position:relative;z-index:10}
 
 /* Tab bar */
 .tabbar{display:flex;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.05);
@@ -673,7 +674,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
 ═══════════════════════════════════════ */
 .rp{background:rgba(3,12,26,.8);border-right:1px solid rgba(30,120,255,.12);
   display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
-  transition:transform .32s cubic-bezier(.4,0,.2,1)}
+  min-height:0;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .rs{padding:.8rem .85rem}
 .rs+.rs{border-top:1px solid rgba(255,255,255,.05)}
 .rl{font-size:.56rem;font-weight:700;letter-spacing:.14em;color:var(--m);
@@ -806,7 +807,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
   .hbadge{display:none}
   .hb.hb-sm{display:none}
   .cpill{display:none}
-  .app{grid-template-columns:1fr;padding-bottom:calc(var(--hbnav) + var(--safe-b))}
+  .app{grid-template-columns:1fr;bottom:calc(var(--hbnav) + var(--safe-b))}
   .sb{display:none;position:fixed;top:var(--hnav);right:0;bottom:0;width:85%;max-width:300px;z-index:395;
     border-left:none;border-right:1px solid rgba(30,120,255,.2);
     box-shadow:-8px 0 40px rgba(0,0,0,.6)}
@@ -816,7 +817,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
     box-shadow:8px 0 40px rgba(0,0,0,.6)}
   .rp.open{display:flex}
   .mob-nav{display:flex}
-  .chat-col{height:100%}
+  .chat-col{height:auto}
   .msgs{padding:.75rem .85rem}
   .mbdy{max-width:88%}
   .banner .bnt p{display:none}
@@ -864,24 +865,24 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
     <h2>اختر <span>نموذج Gemini</span></h2>
     <p>6 نماذج متاحة لمختلف المهام</p>
     <div class="mgrid">
-      <div class="mgc sel" data-m="gemini-1.5-flash" onclick="pickM(this)">
+      <div class="mgc" data-m="gemini-flash-latest" onclick="pickM(this)">
+        <div class="mgn">Gemini Flash Latest</div><div class="mgs">أحدث إصدار دائماً</div>
+        <span class="mgb bn2">✨ الأحدث</span></div>
+      <div class="mgc" data-m="gemini-1.5-flash" onclick="pickM(this)">
         <div class="mgn">Gemini 1.5 Flash</div><div class="mgs">سريع ومتوازن</div>
         <span class="mgb bf">⭐ موصى به</span></div>
       <div class="mgc" data-m="gemini-1.5-pro" onclick="pickM(this)">
         <div class="mgn">Gemini 1.5 Pro</div><div class="mgs">أعمق تحليلاً</div>
         <span class="mgb bp">الأقوى</span></div>
+      <div class="mgc sel" data-m="gemini-2.0-flash-lite" onclick="pickM(this)">
+        <div class="mgn">Gemini 2.0 Flash Lite</div><div class="mgs">سريع واقتصادي</div>
+        <span class="mgb be">⚡ افتراضي</span></div>
       <div class="mgc" data-m="gemini-2.0-flash-exp" onclick="pickM(this)">
-        <div class="mgn">Gemini 2.0 Flash</div><div class="mgs">أحدث إصدار</div>
-        <span class="mgb bn2">2.0 جديد</span></div>
-      <div class="mgc" data-m="gemini-2.0-flash-lite" onclick="pickM(this)">
-        <div class="mgn">Gemini 2.0 Lite</div><div class="mgs">خفيف وسريع</div>
-        <span class="mgb be">اقتصادي</span></div>
+        <div class="mgn">Gemini 2.0 Flash Exp</div><div class="mgs">تجريبي</div>
+        <span class="mgb bn2">تجريبي</span></div>
       <div class="mgc" data-m="gemini-1.5-flash-8b" onclick="pickM(this)">
         <div class="mgn">Flash 8B</div><div class="mgs">أسرع نموذج</div>
         <span class="mgb bf">خفيف</span></div>
-      <div class="mgc" data-m="gemini-1.5-flash-002" onclick="pickM(this)">
-        <div class="mgn">Flash 1.5-002</div><div class="mgs">إصدار مستقر</div>
-        <span class="mgb be">مستقر</span></div>
     </div>
     <button class="mb" onclick="closeModM()">✅ تأكيد الاختيار</button>
   </div>
@@ -922,7 +923,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
     <div class="hm">
       <div class="hcap" onclick="openModM()">
         <div class="cd"></div>
-        <span class="ct" id="modelLabel">Gemini 1.5 Flash</span>
+        <span class="ct" id="modelLabel">Gemini 2.0 Flash Lite</span>
         <span class="ca2">▼</span>
       </div>
       <div class="hbadge"><div class="gd"></div>بث مباشر</div>
@@ -1043,7 +1044,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
       <div class="bni" id="bnI">🤖</div>
       <div class="bnt"><h3 id="bnTi">مساعد جامعة 21 سبتمبر الذكي</h3><p id="bnDe">اسألني أي شيء</p></div>
       <div class="bnr">
-        <div class="bpill" id="bnPill">Gemini 1.5 Flash</div>
+        <div class="bpill" id="bnPill">Gemini 2.0 Flash Lite</div>
         <div class="bn" id="bnN">0 رسالة</div>
       </div>
     </div>
@@ -1598,7 +1599,7 @@ canvas#drawC{width:100%;height:110px;border:1px solid rgba(236,72,153,.2);
 <!-- ════════════ JS ════════════ -->
 <script>
 /* ══ STATE ══ */
-let KEY='AIzaSyA9nnxwSYtPMUhvwe-hAIV8Bl1yuerR0Ak',MODE='general',MODEL='gemini-1.5-flash';
+let KEY='AIzaSyAFbX02pVfY7uQApFBV-lJKLj2UVn-RUzE',MODE='general',MODEL='gemini-2.0-flash-lite';
 let hist=[],isLoad=false;
 let imgs=[],files=[],clipImg=null,audBlob=null;
 let recog=null,isRec=false,voiceLang='ar-SA';
@@ -1648,7 +1649,7 @@ window.onload=()=>{
   document.getElementById('msgs').addEventListener('touchstart',handleMsgTouch,{passive:true});
 };
 
-const BACKUP_KEY='AIzaSyDC7ZWSlRyJCXEg4NmlcD1PGVjrJK0mU3Q';
+const BACKUP_KEYS=['AIzaSyA9nnxwSYtPMUhvwe-hAIV8Bl1yuerR0Ak','AIzaSyDC7ZWSlRyJCXEg4NmlcD1PGVjrJK0mU3Q','AIzaSyAFbX02pVfY7uQApFBV-lJKLj2UVn-RUzE'];
 let keyIndex=0;
 
 function initApp(){
@@ -1661,7 +1662,7 @@ function initApp(){
 
 function switchKey(){
   keyIndex=keyIndex===0?1:0;
-  KEY=keyIndex===0?'AIzaSyA9nnxwSYtPMUhvwe-hAIV8Bl1yuerR0Ak':BACKUP_KEY;
+  keyIndex=(keyIndex+1)%BACKUP_KEYS.length; KEY=BACKUP_KEYS[keyIndex];
   toast('🔑 تم التبديل للمفتاح '+(keyIndex+1),'info');
 }
 
@@ -2090,8 +2091,12 @@ async function send(){
       }
     }
     console.log('🚀 Sending to Gemini:', MODEL, reqBody);
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`,{
-      method:'POST',headers:{'Content-Type':'application/json'},
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'X-goog-api-key': KEY
+      },
       body:JSON.stringify(reqBody)
     });
     const rawText=await res.text();
@@ -2246,9 +2251,24 @@ function exportMD(){const ms=[...document.querySelectorAll('.msg')];if(!ms.lengt
 function dl(content,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
 
 /* SCROLL */
-function scrollBot2(){const c=document.getElementById('msgs');const atBot=c.scrollHeight-c.scrollTop-c.clientHeight<80;if(atBot)c.scrollTop=c.scrollHeight;else document.getElementById('sbn').classList.add('show')}
-function scrollBot(){const c=document.getElementById('msgs');c.scrollTop=c.scrollHeight;document.getElementById('sbn').classList.remove('show')}
-function onMScroll(){const c=document.getElementById('msgs');if(c.scrollHeight-c.scrollTop-c.clientHeight<80)document.getElementById('sbn').classList.remove('show')}
+function scrollBot2(){
+  const c=document.getElementById('msgs');
+  requestAnimationFrame(()=>{
+    const atBot=c.scrollHeight-c.scrollTop-c.clientHeight<120;
+    if(atBot){c.scrollTop=c.scrollHeight;}
+    else{document.getElementById('sbn').classList.add('show');}
+  });
+}
+function scrollBot(){
+  const c=document.getElementById('msgs');
+  c.scrollTop=c.scrollHeight;
+  document.getElementById('sbn').classList.remove('show');
+}
+function onMScroll(){
+  const c=document.getElementById('msgs');
+  if(c.scrollHeight-c.scrollTop-c.clientHeight<80)
+    document.getElementById('sbn').classList.remove('show');
+}
 
 /* SLIDER */
 function upTemp(el){document.getElementById('tempV').textContent=parseFloat(el.value).toFixed(2);upSlider(el)}
